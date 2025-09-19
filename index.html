@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Responsive Web Development — Course Landing Page</title>
+    <meta name="description" content="Master responsive web development: mobile-first, layouts, images, navigation and real-world projects. Enroll now!" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-accent: #20c997; /* Teal */
+            --secondary-accent: #fd7e14; /* Coral */
+            --text-base: #343a40; /* Dark gray */
+            --text-muted: #6c757d; /* Muted gray */
+            --bg-light: #f8f9fa; /* Off-white */
+            --bg-card: #ffffff;
+            --border-color: #e9ecef;
+
+            /* Unique Gradients */
+            --gradient-hero: linear-gradient(135deg, rgba(32, 201, 151, 0.15), rgba(253, 126, 20, 0.15));
+            --gradient-card-1: linear-gradient(135deg, #e6ffed, #e0f2fe); /* Light green to light blue */
+            --gradient-card-2: linear-gradient(135deg, #fff0db, #ffe0e6); /* Light orange to light pink */
+        }
+        html {
+            font-family: 'Poppins', system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        }
+        .hero-bg {
+            background: var(--gradient-hero);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Stronger shadow for uniqueness */
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Dark theme variables - adjusted for uniqueness */
+        .dark {
+            --primary-accent: #38ef7d; /* Brighter teal for dark mode */
+            --secondary-accent: #ffb74d; /* Brighter coral for dark mode */
+            --text-base: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --bg-light: #1a1a1a;
+            --bg-card: #2c2c2c;
+            --border-color: #444444;
+
+            --gradient-hero: linear-gradient(135deg, rgba(56, 239, 125, 0.08), rgba(255, 183, 77, 0.08));
+            --gradient-card-1: linear-gradient(135deg, #2a3a30, #2a303a);
+            --gradient-card-2: linear-gradient(135deg, #3a302a, #3a2a30);
+        }
+        .dark body {
+            background-color: var(--bg-light);
+            color: var(--text-base);
+        }
+        .dark header {
+            background-color: rgba(26, 26, 26, 0.85);
+            border-color: var(--border-color);
+        }
+        .dark .card-shadow {
+            background-color: var(--bg-card);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .dark .text-slate-600,
+        .dark .text-slate-700,
+        .dark .text-slate-900 {
+            color: var(--text-muted);
+        }
+        .dark .bg-white {
+            background-color: var(--bg-card);
+        }
+        .dark .bg-slate-50 {
+            background-color: var(--bg-light);
+        }
+        .dark .border-slate-200 {
+            border-color: var(--border-color);
+        }
+        .dark input,
+        .dark textarea {
+            background-color: #121212;
+            border-color: var(--border-color);
+            color: var(--text-base);
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 leading-relaxed dark:bg-gray-900 dark:text-gray-100">
+    <header class="fixed w-full z-40 bg-white/80 backdrop-blur-md border-b border-slate-100 dark:bg-gray-900/80 dark:border-gray-800">
+        <div class="max-w-6xl mx-auto px-5 md:px-8 lg:px-6">
+            <div class="flex items-center justify-between h-16">
+                <a class="flex items-center gap-3" href="#">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[var(--primary-accent)] to-[var(--secondary-accent)] flex items-center justify-center text-white font-bold text-xl">RW</div>
+                    <div class="hidden sm:block">
+                        <h1 class="text-lg font-semibold text-[var(--text-base)] dark:text-white">Responsive Web Development</h1>
+                        <p class="text-xs text-[var(--text-muted)]">Craft websites that shine on every device</p>
+                    </div>
+                </a>
+                <nav class="hidden md:flex items-center gap-6 text-sm text-[var(--text-muted)]">
+                    <a href="#why" class="hover:text-[var(--primary-accent)] transition-colors">Why learn</a>
+                    <a href="#curriculum" class="hover:text-[var(--primary-accent)] transition-colors">Curriculum</a>
+                    <a href="#instructor" class="hover:text-[var(--primary-accent)] transition-colors">Instructor</a>
+                    <a href="#enroll" class="px-4 py-2 rounded-md bg-gradient-to-r from-[var(--primary-accent)] to-[var(--secondary-accent)] text-white shadow-md hover-lift">Enroll Now</a>
+                </nav>
+                <div class="md:hidden">
+                    <a href="#enroll" class="px-3 py-2 rounded-md bg-[var(--primary-accent)] text-white text-sm hover-lift">Enroll</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-bg pt-28 pb-12 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-5 md:px-8 lg:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--text-base)] dark:text-white leading-tight">
+                        Master <span class="text-transparent bg-clip-text bg-gradient-to-r from-[var(--primary-accent)] to-[var(--secondary-accent)]">Responsive Web Development</span>
+                        for a Multi-Device World
+                    </h2>
+                    <p class="mt-4 text-lg text-[var(--text-muted)]">Build websites that deliver flawless user experiences on <strong>smartphones, tablets, laptops, and desktops</strong>. Learn the mobile-first approach and practical layout patterns used by professionals.</p>
+
+                    <ul class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[var(--text-muted)]">
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-[var(--primary-accent)] font-bold">✓</span>
+                            <span><strong>Mobile-first</strong> design and progressive enhancement</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-[var(--primary-accent)] font-bold">✓</span>
+                            <span>Flexible layouts with CSS Grid &amp; Flexbox</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-[var(--primary-accent)] font-bold">✓</span>
+                            <span>Optimized images and responsive media</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1 text-[var(--primary-accent)] font-bold">✓</span>
+                            <span>Accessible navigation and forms (no JavaScript required)</span>
+                        </li>
+                    </ul>
+
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <a id="enroll" href="#contact" class="inline-block px-8 py-4 rounded-full bg-gradient-to-r from-[var(--primary-accent)] to-[var(--secondary-accent)] text-white font-semibold shadow-xl hover-lift">Enroll — Get Started</a>
+                        <a href="#curriculum" class="inline-block px-6 py-4 rounded-full border border-[var(--border-color)] text-[var(--text-base)] dark:text-white hover:bg-[var(--bg-light)] dark:hover:bg-gray-800 transition-colors hover-lift">See Curriculum</a>
+                    </div>
+
+                    <p class="mt-4 text-xs text-[var(--text-muted)]">Perfect for beginners and pros who want to modernize their workflow.</p>
+                </div>
+
+                <div class="relative flex justify-center lg:justify-end">
+                    <div class="w-full max-w-lg h-96 rounded-3xl bg-gray-200 dark:bg-gray-800 flex items-center justify-center overflow-hidden card-shadow hover-lift">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Developer working on responsive design" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-br from-[var(--primary-accent)]/30 to-[var(--secondary-accent)]/30 flex items-center justify-center text-white text-2xl font-bold">
+                             <span class="hidden lg:block">Responsive Design in Action</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why" class="py-16 bg-[var(--bg-light)] dark:bg-gray-950">
+        <div class="max-w-6xl mx-auto px-5 md:px-8 lg:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-8 rounded-xl card-shadow bg-[var(--gradient-card-1)] hover-lift">
+                    <h3 class="text-xl font-semibold text-[var(--text-base)] dark:text-white">Why responsive matters</h3>
+                    <p class="mt-3 text-base text-[var(--text-muted)]">Users browse on many devices — responsive design increases reach, improves engagement, and produces better conversion. It also makes maintenance simpler by avoiding multiple codebases.</p>
+                </div>
+                <div class="p-8 rounded-xl card-shadow bg-[var(--gradient-card-2)] hover-lift">
+                    <h3 class="text-xl font-semibold text-[var(--text-base)] dark:text-white">What you'll learn</h3>
+                    <ul class="mt-3 text-base text-[var(--text-muted)] list-disc list-inside space-y-2">
+                        <li>Mobile-first workflow</li>
+                        <li>CSS Grid &amp; Flexbox patterns</li>
+                        <li>Fluid typography &amp; spacing</li>
+                        <li>Responsive images &amp; art direction</li>
+                        <li>Accessible navigation &amp; forms</li>
+                    </ul>
+                </div>
+                <div class="p-8 rounded-xl card-shadow bg-gradient-to-br from-[var(--primary-accent)]/10 to-[var(--secondary-accent)]/10 dark:from-[var(--primary-accent)]/20 dark:to-[var(--secondary-accent)]/20 hover-lift">
+                    <h3 class="text-xl font-semibold text-[var(--text-base)] dark:text-white">Who is this for?</h3>
+                    <p class="mt-3 text-base text-[var(--text-muted)]">Beginners, designers wanting to code, and devs who need to upgrade legacy sites — anyone who wants to build modern, accessible responsive interfaces.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="curriculum" class="py-16">
+        <div class="max-w-6xl mx-auto px-5 md:px-8 lg:px-6">
+            <h3 class="text-3xl font-bold text-[var(--text-base)] dark:text-white">Curriculum — Practical, Project-based</h3>
+            <p class="mt-3 text-lg text-[var(--text-muted)]">Each module includes examples you can reuse in real projects.</p>
+
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <article class="p-8 rounded-xl card-shadow bg-[var(--bg-card)] dark:bg-gray-800 hover-lift">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-[var(--primary-accent)]/10 dark:bg-[var(--primary-accent)]/20 flex items-center justify-center">
+                            <img src="https://img.icons8.com/ios-filled/50/20c997/html-5.png" alt="HTML Icon" class="w-7 h-7 filter dark:invert">
+                        </div>
+                        <h4 class="text-xl font-semibold text-[var(--text-base)] dark:text-white">Module 1 — Foundations</h4>
+                    </div>
+                    <p class="mt-2 text-base text-[var(--text-muted)]">Viewport, meta tags, box-sizing, mobile-first media queries, and semantic HTML structure.</p>
+                    <ul class="mt-4 text-sm text-[var(--text-muted)] space-y-2">
+                        <li>• Responsive meta &amp; mobile-first strategy</li>
+                        <li>• Fluid layouts and typography</li>
+                        <li>• Accessible HTML structure</li>
+                    </ul>
+                </article>
+
+                <article class="p-8 rounded-xl card-shadow bg-[var(--bg-card)] dark:bg-gray-800 hover-lift">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-[var(--secondary-accent)]/10 dark:bg-[var(--secondary-accent)]/20 flex items-center justify-center">
+                            <img src="https://img.icons8.com/ios-filled/50/fd7e14/css3.png" alt="CSS Icon" class="w-7 h-7 filter dark:invert">
+                        </div>
+                        <h4 class="text-xl font-semibold text-[var(--text-base)] dark:text-white">Module 2 — Layouts</h4>
+                    </div>
+                    <p class="mt-2 text-base text-[var(--text-muted)]">Practical Grid and Flexbox patterns for headers, cards, galleries, and dashboards.</p>
+                    <ul class="mt-4 text-sm text-[var(--text-muted)] space-y-2">
+                        <li>• Two-column → multi-column responsive grids</li>
+                        <li>• Holy grail layout and sidebars</li>
+                        <li>• Responsive cards &amp; media objects</li>
+                    </ul>
+                </article>
+
+                <article class="p-8 rounded-xl card-shadow bg-[var(--bg-card)] dark:bg-gray-800 hover-lift">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-blue-400/10 dark:bg-blue-600/20 flex items-center justify-center">
+                            <img src="https://img.icons8.com/ios-filled/50/4a90e2/image.png" alt="Image Icon" class="w-7 h-7 filter dark:invert">
+                        </div>
+                        <h4 class="text-xl font-semibold text-[var(--text-base)] dark:text-white">Module 3 — Media &amp; Performance</h4>
+                    </div>
+                    <p class="mt-2 text-base text-[var(--text-muted)]">Images, lazy-loading strategies, srcset, picture element, and optimization basics.</p>
+                </article>
+
+                <article class="p-8 rounded-xl card-shadow bg-[var(--bg-card)] dark:bg-gray-800 hover-lift">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-yellow-400/10 dark:bg-yellow-600/20 flex items-center justify-center">
+                            <img src="https://img.icons8.com/ios-filled/50/f5a623/form.png" alt="Form Icon" class="w-7 h-7 filter dark:invert">
+                        </div>
+                        <h4 class="text-xl font-semibold text-[var(--text-base)] dark:text-white">Module 4 — Navigation &amp; Forms</h4>
+                    </div>
+                    <p class="mt-2 text-base text-[var(--text-muted)]">Accessible menus, responsive form layout, validation UX, and progressive enhancement without JS.</p>
+                </article>
+            </div>
+
+            <div class="mt-12 flex flex-col sm:flex-row gap-8">
+                <div class="p-8 rounded-xl bg-[var(--bg-card)] dark:bg-gray-800 card-shadow flex-1 hover-lift">
+                    <h5 class="text-xl font-semibold text-[var(--text-base)] dark:text-white">Real-world projects</h5>
+                    <p class="mt-3 text-base text-[var(--text-muted)]">Build a multi-page marketing site, a responsive dashboard, and an image gallery with art-directed images.</p>
+                </div>
+                <div class="p-8 rounded-xl bg-[var(--bg-card)] dark:bg-gray-800 card-shadow w-full sm:w-80 hover-lift">
+                    <h5 class="text-xl font-semibold text-[var(--text-base)] dark:text-white">Certificate of Completion</h5>
+                    <p class="mt-3 text-base text-[var(--text-muted)]">Complete the projects to receive a certificate of completion you can share on LinkedIn.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="instructor" class="py-16 bg-[var(--bg-light)] dark:bg-gray-950">
+        <div class="max-w-4xl mx-auto px-5 md:px-8 lg:px-6 text-center">
+            <h3 class="text-3xl font-bold text-[var(--text-base)] dark:text-white">Meet Your Instructor</h3>
+            <p class="mt-3 text-lg text-[var(--text-muted)]">Hands-on instructor-led demos, code-alongs, and clear downloadable resources. Emphasis on best practices and real projects.</p>
+
+            <div class="mt-10 flex flex-col sm:flex-row items-center gap-8 p-8 rounded-xl bg-[var(--bg-card)] dark:bg-gray-800 card-shadow hover-lift">
+                <img src="https://images.unsplash.com/photo-1542831371-29b0134ee542?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Instructor Rahul Kumar" class="w-48 h-48 rounded-full object-cover shadow-xl border-4 border-[var(--primary-accent)] dark:border-[var(--secondary-accent)]">
+                <div class="text-left">
+                    <h4 class="font-bold text-3xl text-[var(--primary-accent)] dark:text-[var(--primary-accent)]">Rahul Kumar</h4>
+                    <p class="text-lg text-[var(--text-muted)] mt-2">Web development expert & seasoned instructor with a practical, project-first approach focused on industry patterns and modern techniques.</p>
+                    <div class="mt-4 flex gap-4 text-2xl text-[var(--text-muted)]">
+                        <a href="#" class="hover:text-[var(--primary-accent)] transition-colors">in</a> <a href="#" class="hover:text-[var(--primary-accent)] transition-colors">🐦</a> <a href="#" class="hover:text-[var(--primary-accent)] transition-colors">👨‍💻</a> </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-gradient-to-br from-[var(--primary-accent)]/10 to-[var(--secondary-accent)]/10 dark:from-[var(--primary-accent)]/20 dark:to-[var(--secondary-accent)]/20">
+        <div class="max-w-4xl mx-auto px-5 md:px-8 lg:px-6">
+            <div class="p-10 rounded-3xl bg-[var(--bg-card)] dark:bg-gray-800 card-shadow grid grid-cols-1 md:grid-cols-2 gap-8 items-center relative overflow-hidden hover-lift">
+                <div class="absolute inset-0 z-0 opacity-10">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Achievement background" class="w-full h-full object-cover">
+                </div>
+                <div class="relative z-10 md:col-span-1">
+                    <h3 class="text-3xl font-bold text-[var(--text-base)] dark:text-white leading-snug">Ready to build responsive sites that impress?</h3>
+                    <p class="mt-3 text-lg text-[var(--text-muted)]">Join now to start building hands-on projects and a portfolio you can share.</p>
+                </div>
+                <div class="relative z-10 flex items-center justify-end md:col-span-1">
+                    <a href="#contact" class="px-8 py-4 rounded-full bg-gradient-to-r from-[var(--primary-accent)] to-[var(--secondary-accent)] text-white font-semibold shadow-xl hover-lift">Enroll — Start Today</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-16">
+        <div class="max-w-3xl mx-auto px-5 md:px-8 lg:px-6">
+            <div class="p-10 rounded-xl bg-[var(--bg-card)] dark:bg-gray-800 card-shadow hover-lift">
+                <h3 class="text-2xl font-semibold text-[var(--text-base)] dark:text-white">Contact / Enroll</h3>
+                <p class="mt-3 text-base text-[var(--text-muted)]">Send your details and we'll reach out with enrollment info. This form is ready to integrate with any backend or service (e.g., Netlify forms, Formspree) — no JavaScript required.</p>
+
+                <form action="#" method="POST" class="mt-8 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <label class="block">
+                            <span class="text-sm font-medium text-[var(--text-muted)]">Full name</span>
+                            <input name="name" type="text" required class="mt-2 block w-full rounded-md border border-[var(--border-color)] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--primary-accent)] dark:focus:ring-[var(--secondary-accent)] bg-[var(--bg-light)] dark:bg-gray-900 text-[var(--text-base)] dark:text-white" placeholder="Your name">
+                        </label>
+                        <label class="block">
+                            <span class="text-sm font-medium text-[var(--text-muted)]">Email</span>
+                            <input name="email" type="email" required class="mt-2 block w-full rounded-md border border-[var(--border-color)] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--primary-accent)] dark:focus:ring-[var(--secondary-accent)] bg-[var(--bg-light)] dark:bg-gray-900 text-[var(--text-base)] dark:text-white" placeholder="you@example.com">
+                        </label>
+                    </div>
+
+                    <label class="block">
+                        <span class="text-sm font-medium text-[var(--text-muted)]">Message (questions / goals)</span>
+                        <textarea name="message" rows="5" class="mt-2 block w-full rounded-md border border-[var(--border-color)] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--primary-accent)] dark:focus:ring-[var(--secondary-accent)] bg-[var(--bg-light)] dark:bg-gray-900 text-[var(--text-base)] dark:text-white" placeholder="Tell us what you want to learn"></textarea>
+                    </label>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <button type="submit" class="px-8 py-4 rounded-full bg-gradient-to-r from-[var(--primary-accent)] to-[var(--secondary-accent)] hover:from-[var(--primary-accent)] hover:to-[var(--secondary-accent)] text-white font-semibold shadow-lg transition-all hover-lift w-full sm:w-auto">Send — Enroll</button>
+                        <p class="text-sm text-[var(--text-muted)]">Or email us at <a href="mailto:hello@example.com" class="underline text-[var(--primary-accent)] dark:text-[var(--secondary-accent)]">hello@example.com</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 bg-[var(--bg-light)] dark:bg-gray-950 border-t border-[var(--border-color)] dark:border-gray-800">
+        <div class="max-w-6xl mx-auto px-5 md:px-8 lg:px-6 text-sm text-[var(--text-muted)]">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div>© <span id="year">2025</span> Responsive Web Development — All rights reserved.</div>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="hover:text-[var(--primary-accent)] transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-[var(--primary-accent)] transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    <script>
+        // Check system preference for dark mode
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.body.classList.add('dark');
+        }
+    </script>
+</body>
+</html>
